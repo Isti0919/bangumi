@@ -15,7 +15,7 @@ concurrency:
 jobs:
   check-changes:
     name: Check changes since preview
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     permissions:
       contents: read
     outputs:
@@ -52,7 +52,7 @@ jobs:
     name: Build Android
     needs: check-changes
     if: needs.check-changes.outputs.should_build == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
